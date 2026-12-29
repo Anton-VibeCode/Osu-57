@@ -1,5 +1,5 @@
 const OSU_CLIENT_ID = '80457'; // замените
-const REDIRECT_URI = `${location.origin}/callback.html`;
+const REDIRECT_URI = new URL('callback.html', location.href).href;
 const AUTH_URL = 'https://osu.ppy.sh/oauth/authorize';
 const FUNCTION_URL = 'https://zlnuzfqqlofqhibtrgzq.supabase.co/functions/v1/osu-auth';
 
