@@ -1,4 +1,4 @@
-const FUNCTION_URL = 'https://zlnuzfqgloflqhibtrgzq.supabase.co/functions/v1/osu-auth';
+const FUNCTION_URL = 'https://zlnuzfqqlofqhibtrgzq.supabase.co/functions/v1/osu-auth';
 
 async function refreshAccessToken() {
   const refreshToken = sessionStorage.getItem('osu_refresh_token');
