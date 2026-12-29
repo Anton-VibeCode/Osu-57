@@ -40,13 +40,34 @@
     </section>
 
     <section class="compare-section">
-      <h2>Сравнить с пользователем</h2>
-      <div class="compare-input-row">
-        <input id="compare-input" type="text" placeholder="Ник пользователя" />
-        <button id="compare-btn" class="btn-primary">Сравнить</button>
-      </div>
-      <div id="comparison"></div>
-    </section>
+  <h2>Сравнить с пользователем</h2>
+
+  <div class="compare-input-row">
+    <input id="compare-input" type="text" placeholder="Ник пользователя" />
+    <button id="compare-btn" class="btn-primary">Сравнить</button>
+  </div>
+
+  <div class="compare-options" id="compare-options">
+    <label class="compare-option">
+      <input type="checkbox" id="opt-profile" checked />
+      <span>Профиль целиком (все показатели)</span>
+    </label>
+
+    <div class="compare-checks">
+      <label><input type="checkbox" data-metric="pp" /> PP</label>
+      <label><input type="checkbox" data-metric="rank" /> Глобальный ранг</label>
+      <label><input type="checkbox" data-metric="accuracy" /> Точность</label>
+      <label><input type="checkbox" data-metric="playcount" /> Игр сыграно</label>
+      <label><input type="checkbox" data-metric="level" /> Уровень</label>
+      <label><input type="checkbox" data-metric="maxcombo" /> Макс. комбо</label>
+      <label><input type="checkbox" data-metric="recent" /> Недавние игры</label>
+      <label><input type="checkbox" data-metric="common" /> Общие карты</label>
+      <label><input type="checkbox" data-metric="ppPeriod" /> PP за период (день/неделя/месяц/год)</label>
+    </div>
+  </div>
+
+  <div id="comparison"></div>
+</section>
   </main>
 
   <script src="js/charts.js"></script>
