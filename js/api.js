@@ -48,7 +48,9 @@ async function api(path, opt = {}) {
   return d;
 }
 async function pub(path) {
-  const r = await fetch(`${FUNCTION_URL}${path}`);
+  const token = sessionStorage.getItem('osu_access_token');
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+  const r = await fetch(`${FUNCTION_URL}${path}`, { headers });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.error || `Ошибка API (${r.status})`);
   return d;
@@ -85,7 +87,8 @@ function renderTopbarRight() {
   if (document.getElementById('topbar-right')) {
     el.innerHTML = '';
     if (isLogged()) {
-      el.innerHTML = `<button id="tb-profile" class="nick-btn">Профиль</button><button id="tb-set" class="icon-btn" title="Настройки">⚙</button><button id="tb-out" class="btn-ghost">Выйти</button>`;
+      const nick = localStorage.getItem('osu57_username') || 'Профиль';
+      el.innerHTML = `<button id="tb-profile" class="nick-btn">${esc(nick)}</button><button id="tb-set" class="icon-btn" title="Настройки">⚙</button><button id="tb-out" class="btn-ghost">Выйти</button>`;
       document.getElementById('tb-profile').onclick = () => location.href = 'dashboard.html#profile';
       document.getElementById('tb-out').onclick = logout;
     } else {
@@ -93,7 +96,6 @@ function renderTopbarRight() {
       document.getElementById('tb-login').onclick = () => startLogin('dashboard.html#profile');
     }
     document.getElementById('tb-set').onclick = openSettings;
-    el.querySelectorAll('button').forEach((b) => b.classList.remove('hidden'));
   }
 }
 
@@ -125,20 +127,27 @@ async function initHome() {
 }
 
 async function loadHome() {
-  const listEl = document.getElementById('news-list'); if (!listEl) return;
+  const listEl = document.getElementById('news-list');
+  if (!listEl) return;
   try {
-    const [nd, od] = await Promise.all([pub('/news'), pub('/online').catch(() => ({ users: [] }))]);
+    const [nd, od] = await Promise.all([
+      pub('/news'),
+      pub('/online').catch(() => ({ users: [] })),
+    ]);
+    S.announcement = nd.announcement || null;
+    renderAnnouncement();
     renderOnline(od.users || []);
     renderNews(nd.news || []);
-    // Проверяем, админ ли вошедший (через /sync или /news viewer_id + site_users? Для простоты сделаем /profile?mode=osu если залогинен)
+
     if (isLogged() && !S.viewer) {
       try {
         const prof = await api(`/profile?mode=${S.mode}`);
         S.viewer = prof.site || { username: prof.profile.username };
-      } catch {}
+      } catch (e) {
+        console.error('viewer load', e);
+      }
     }
     renderNewsForm();
-    renderAnnouncement();
   } catch (e) {
     listEl.innerHTML = `<p class="error">Ошибка: ${esc(e.message)}</p>`;
   }
@@ -311,6 +320,7 @@ async function syncAndLoad() {
   try {
     const d = await api('/sync', { method: 'POST', body: JSON.stringify({ mode: S.mode }) });
     S.viewer = d.viewer;
+    if (d.viewer?.username) localStorage.setItem('osu57_username', d.viewer.username);
     S.announcement = d.announcement;
     const nick = document.getElementById('nick-btn'); if (nick) nick.textContent = d.viewer.username;
     document.getElementById('admin-tab-btn')?.classList.toggle('hidden', !isAdmin());
