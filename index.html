@@ -10,43 +10,40 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <span class="brand" id="brand-link">Osu-57</span>
-      <nav class="tabs" id="home-tabs"></nav>
+      <span class="brand" onclick="location.href='index.html'">Osu-57</span>
     </div>
-    <div class="topbar-right" id="home-auth-area"></div>
+    <div class="topbar-right" id="topbar-right"></div>
   </header>
-  <div id="announcement-banner" class="announcement hidden"></div>
+  <div id="announcement" class="announcement hidden"></div>
 
   <main class="layout">
     <section>
-      <div id="news-admin-form" class="panel hidden">
-        <h2 id="news-form-title">Новая новость</h2>
+      <div id="news-form" class="panel hidden">
+        <h2>Новая новость (только админ)</h2>
         <input type="text" id="news-title" placeholder="Заголовок" style="width:100%;margin-bottom:8px" />
         <textarea id="news-content" rows="5" placeholder="Текст новости..."></textarea>
         <div class="filters-row">
-          <label class="checkbox-inline"><input type="checkbox" id="fmt-bold" /> Жирный</label>
-          <label class="checkbox-inline"><input type="checkbox" id="fmt-italic" /> Курсив</label>
-          <label class="checkbox-inline"><input type="checkbox" id="fmt-underline" /> Подчёркнутый</label>
-          <label class="checkbox-inline"><input type="checkbox" id="fmt-center" /> По центру</label>
-          <select id="fmt-size"><option value="1">Обычный размер</option><option value="1.2">Крупный</option><option value="1.4">Очень крупный</option></select>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="fmt-bold" /> Жирный</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="fmt-italic" /> Курсив</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="fmt-underline" /> Подчёркнутый</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="fmt-center" /> По центру</label>
+          <select id="fmt-size"><option value="1">Обычный</option><option value="1.2">Крупный</option><option value="1.4">Очень крупный</option></select>
         </div>
-        <button id="news-submit-btn" class="btn-primary">Опубликовать</button>
+        <button id="news-add-btn" class="btn-primary">Опубликовать</button>
       </div>
-
       <div id="news-list"></div>
     </section>
 
     <aside>
       <section class="panel">
-        <h2>Онлайн-игроки</h2>
-        <div id="online-players"></div>
+        <h2>Онлайн игроки</h2>
+        <div id="online-list"></div>
       </section>
     </aside>
   </main>
 
-  <div id="settings-modal-root"></div>
+  <div id="modal-root"></div>
   <script src="js/auth.js"></script>
-  <script src="js/charts.js"></script>
   <script src="js/api.js"></script>
 </body>
 </html>
