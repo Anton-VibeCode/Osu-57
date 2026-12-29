@@ -1,4 +1,4 @@
-const FUNCTION_URL = 'https://zlnuzfqqlofqhibtrgzq.supabase.co/functions/v1/osu-auth';
+const FUNCTION_URL = 'https://zlnuzfqgloflqhibtrgzq.supabase.co/functions/v1/osu-auth';
 
 async function refreshAccessToken() {
   const refreshToken = sessionStorage.getItem('osu_refresh_token');
@@ -42,7 +42,6 @@ async function osuApiGet(path) {
     headers: { Authorization: `Bearer ${token}` },
   });
 
-  // Если токен всё-таки протух — обновляем и пробуем один раз снова
   if (res.status === 401) {
     token = await refreshAccessToken();
     res = await fetch(`${FUNCTION_URL}/api${path}`, {
@@ -54,6 +53,18 @@ async function osuApiGet(path) {
     throw new Error(`osu! API error: ${res.status}`);
   }
   return res.json();
+}
+
+function renderCards(stats) {
+  const cards = [
+    { label: 'PP', value: Math.round(stats.pp) },
+    { label: 'Глобальный ранг', value: '#' + stats.global_rank },
+    { label: 'Точность', value: Number(stats.hit_accuracy).toFixed(2) + '%' },
+    { label: 'Игр сыграно', value: stats.play_count },
+  ];
+  document.getElementById('stat-cards').innerHTML = cards
+    .map((c) => `<div class="card"><div class="label">${c.label}</div><div class="value">${c.value}</div></div>`)
+    .join('');
 }
 
 async function loadDashboard() {
@@ -68,18 +79,6 @@ async function loadDashboard() {
   } catch (err) {
     document.getElementById('username-display').textContent = 'Ошибка: ' + err.message;
   }
-}
-
-function renderCards(stats) {
-  const cards = [
-    { label: 'PP', value: Math.round(stats.pp) },
-    { label: 'Глобальный ранг', value: '#' + stats.global_rank },
-    { label: 'Точность', value: stats.hit_accuracy.toFixed(2) + '%' },
-    { label: 'Игр сыграно', value: stats.play_count },
-  ];
-  document.getElementById('stat-cards').innerHTML = cards
-    .map((c) => `<div class="card"><div class="label">${c.label}</div><div class="value">${c.value}</div></div>`)
-    .join('');
 }
 
 loadDashboard();
