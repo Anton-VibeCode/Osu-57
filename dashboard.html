@@ -3,71 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Дашборд — osu! stats</title>
+  <title>Дашборд — Osu-57</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <span id="username-display">—</span>
-    <button id="logout-btn" class="btn-ghost">Выйти</button>
+    <div class="topbar-left">
+      <span class="brand">Osu-57</span>
+      <nav class="tabs" id="main-tabs">
+        <button class="tab-btn active" data-tab="my">Мой профиль</button>
+        <button class="tab-btn" data-tab="directory">Игроки</button>
+        <button class="tab-btn" data-tab="compare">Сравнение</button>
+        <button class="tab-btn hidden" data-tab="admin" id="admin-tab-btn">Админка</button>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="mode-switch" id="mode-switch">
+        <button class="mode-btn active" data-mode="osu">osu!</button>
+        <button class="mode-btn" data-mode="taiko">taiko</button>
+        <button class="mode-btn" data-mode="fruits">fruits</button>
+        <button class="mode-btn" data-mode="mania">mania</button>
+      </div>
+      <span id="username-display" class="topbar-user">—</span>
+      <button id="logout-btn" class="btn-ghost">Выйти</button>
+    </div>
   </header>
 
+  <div id="announcement-banner" class="announcement hidden"></div>
+
   <main class="dashboard">
-    <div class="mode-switch">
-      <button class="mode-btn active" data-mode="osu">osu!</button>
-      <button class="mode-btn" data-mode="taiko">taiko</button>
-      <button class="mode-btn" data-mode="fruits">fruits</button>
-      <button class="mode-btn" data-mode="mania">mania</button>
-    </div>
+    <!-- МОЙ ПРОФИЛЬ -->
+    <section id="tab-my" class="tab-section active">
+      <div id="profile-card"></div>
 
-    <section id="profile-card"></section>
+      <section class="panel">
+        <h2>Недавние игры за 7 дней</h2>
+        <div id="recent-scores"></div>
+      </section>
 
-    <section class="chart-section">
-      <h2>История ранга</h2>
-      <canvas id="rank-chart"></canvas>
+      <div class="charts-grid">
+        <section class="panel">
+          <h2>История ранга</h2>
+          <canvas id="rank-chart"></canvas>
+        </section>
+        <section class="panel">
+          <h2>Игры по месяцам</h2>
+          <canvas id="playcount-chart"></canvas>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>Навыки osu!Skills (перевод)</h2>
+        <div id="my-skills" class="skills-grid"></div>
+      </section>
     </section>
 
-    <section class="chart-section">
-      <h2>Игры по месяцам</h2>
-      <canvas id="playcount-chart"></canvas>
+    <!-- КАТАЛОГ ИГРОКОВ -->
+    <section id="tab-directory" class="tab-section">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Игроки сайта</h2>
+          <span id="online-count" class="muted"></span>
+        </div>
+        <div class="filters-row">
+          <input id="dir-search" type="text" placeholder="Поиск по нику или ID" />
+          <select id="dir-sort">
+            <option value="pp">По PP</option>
+            <option value="rank">По рангу</option>
+            <option value="recent">Недавно заходили</option>
+            <option value="new">Новые</option>
+            <option value="name">По имени</option>
+          </select>
+          <button id="dir-refresh" class="btn-primary">Обновить</button>
+        </div>
+        <div id="directory-list"></div>
+      </section>
     </section>
 
-    <section class="recent-section">
-      <h2>Недавние игры (последние 20)</h2>
-      <div id="recent-scores"></div>
+    <!-- ПРОФИЛЬ ДРУГОГО ИГРОКА -->
+    <section id="tab-profile" class="tab-section">
+      <div class="profile-actions">
+        <button id="profile-back-btn" class="btn-ghost">← Назад к списку</button>
+        <button id="profile-compare-btn" class="btn-primary">Сравнить с моим профилем</button>
+      </div>
+      <div id="other-profile-card"></div>
+      <section class="panel">
+        <h2>Недавние игры за 7 дней</h2>
+        <div id="other-recent-scores"></div>
+      </section>
+      <section class="panel">
+        <h2>Навыки osu!Skills</h2>
+        <div id="other-skills" class="skills-grid"></div>
+      </section>
     </section>
 
-    <section class="compare-section">
-  <h2>Сравнить с пользователем</h2>
+    <!-- СРАВНЕНИЕ -->
+    <section id="tab-compare" class="tab-section">
+      <section class="panel">
+        <h2>Сравнение профилей</h2>
+        <div class="compare-input-row">
+          <input id="compare-input" type="text" placeholder="Ник игрока в osu!" />
+          <button id="compare-btn" class="btn-primary">Сравнить</button>
+        </div>
 
-  <div class="compare-input-row">
-    <input id="compare-input" type="text" placeholder="Ник пользователя" />
-    <button id="compare-btn" class="btn-primary">Сравнить</button>
-  </div>
+        <div class="compare-options">
+          <label class="compare-option">
+            <input type="checkbox" id="opt-full" checked />
+            <span>Сравнить профили целиком (все показатели)</span>
+          </label>
+          <div class="compare-checks" id="compare-checks">
+            <label><input type="checkbox" data-metric="pp" /> PP</label>
+            <label><input type="checkbox" data-metric="rank" /> Глобальный ранг</label>
+            <label><input type="checkbox" data-metric="country_rank" /> Ранг в стране</label>
+            <label><input type="checkbox" data-metric="accuracy" /> Точность</label>
+            <label><input type="checkbox" data-metric="playcount" /> Игр сыграно</label>
+            <label><input type="checkbox" data-metric="level" /> Уровень</label>
+            <label><input type="checkbox" data-metric="maxcombo" /> Макс. комбо</label>
+            <label><input type="checkbox" data-metric="score" /> Ranked Score</label>
+            <label><input type="checkbox" data-metric="hits" /> Всего попаданий</label>
+            <label><input type="checkbox" data-metric="grades" /> Оценки (SS/S/A)</label>
+            <label><input type="checkbox" data-metric="skills" /> Навыки osu!Skills</label>
+            <label><input type="checkbox" data-metric="ppPeriod" /> PP за период</label>
+            <label><input type="checkbox" data-metric="recent" /> Недавние игры (7 дн.)</label>
+            <label><input type="checkbox" data-metric="common" /> Общие карты (7 дн.)</label>
+          </div>
 
-  <div class="compare-options" id="compare-options">
-    <label class="compare-option">
-      <input type="checkbox" id="opt-profile" checked />
-      <span>Профиль целиком (все показатели)</span>
-    </label>
+          <div class="period-row">
+            <label>Период для PP и недавних игр:</label>
+            <select id="compare-period">
+              <option value="1">1 день</option>
+              <option value="7" selected>7 дней</option>
+              <option value="30">30 дней</option>
+              <option value="365">365 дней</option>
+            </select>
+          </div>
+        </div>
 
-    <div class="compare-checks">
-      <label><input type="checkbox" data-metric="pp" /> PP</label>
-      <label><input type="checkbox" data-metric="rank" /> Глобальный ранг</label>
-      <label><input type="checkbox" data-metric="accuracy" /> Точность</label>
-      <label><input type="checkbox" data-metric="playcount" /> Игр сыграно</label>
-      <label><input type="checkbox" data-metric="level" /> Уровень</label>
-      <label><input type="checkbox" data-metric="maxcombo" /> Макс. комбо</label>
-      <label><input type="checkbox" data-metric="recent" /> Недавние игры</label>
-      <label><input type="checkbox" data-metric="common" /> Общие карты</label>
-      <label><input type="checkbox" data-metric="ppPeriod" /> PP за период (день/неделя/месяц/год)</label>
-    </div>
-  </div>
+        <div id="comparison"></div>
+      </section>
+    </section>
 
-  <div id="comparison"></div>
-</section>
+    <!-- АДМИНКА -->
+    <section id="tab-admin" class="tab-section">
+      <section class="panel">
+        <h2>Обзор сайта</h2>
+        <div id="admin-metrics" class="cards"></div>
+      </section>
+
+      <div class="charts-grid">
+        <section class="panel">
+          <h2>Регистрации (14 дней)</h2>
+          <canvas id="admin-reg-chart"></canvas>
+        </section>
+        <section class="panel">
+          <h2>Объявление на главной</h2>
+          <textarea id="announcement-text" rows="3" placeholder="Текст объявления..."></textarea>
+          <label class="checkbox-inline"><input type="checkbox" id="announcement-active" /> Показывать объявление</label>
+          <button id="announcement-save" class="btn-primary">Сохранить</button>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Пользователи</h2>
+          <div class="filters-row small">
+            <input id="admin-search" type="text" placeholder="Поиск" />
+            <select id="admin-status">
+              <option value="all">Все</option>
+              <option value="online">Онлайн</option>
+              <option value="admins">Админы</option>
+              <option value="banned">Забаненные</option>
+              <option value="hidden">Скрытые</option>
+              <option value="featured">Рекомендуемые</option>
+            </select>
+            <button id="admin-users-refresh" class="btn-primary">Найти</button>
+          </div>
+        </div>
+        <div id="admin-users-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Последние действия админов</h2>
+        <div id="admin-audit"></div>
+      </section>
+    </section>
   </main>
 
   <script src="js/charts.js"></script>

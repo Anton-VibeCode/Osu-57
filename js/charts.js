@@ -1,28 +1,24 @@
 const darkChartDefaults = {
   scales: {
-    x: {
-      ticks: { color: '#94a3b8' },
-      grid: { color: '#1e293b' },
-    },
-    y: {
-      ticks: { color: '#94a3b8' },
-      grid: { color: '#1e293b' },
-    },
+    x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+    y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
   },
   plugins: {
     legend: { labels: { color: '#e2e8f0' } },
   },
 };
 
+function destroyChart(canvas) {
+  if (canvas && canvas._chartInstance) {
+    canvas._chartInstance.destroy();
+    canvas._chartInstance = null;
+  }
+}
+
 function renderRankChart(rankData) {
   const canvas = document.getElementById('rank-chart');
   if (!canvas) return;
-
-  // Уничтожаем старый график, если он уже был, чтобы не было наложения
-  if (canvas._chartInstance) {
-    canvas._chartInstance.destroy();
-  }
-
+  destroyChart(canvas);
   if (!rankData || !rankData.length) return;
 
   canvas._chartInstance = new Chart(canvas, {
@@ -33,7 +29,7 @@ function renderRankChart(rankData) {
         label: 'Ранг',
         data: rankData,
         borderColor: '#f472b6',
-        backgroundColor: 'rgba(244,114,182,0.1)',
+        backgroundColor: 'rgba(244,114,182,0.12)',
         fill: true,
         tension: 0.3,
         pointRadius: 0,
@@ -42,6 +38,7 @@ function renderRankChart(rankData) {
     options: {
       ...darkChartDefaults,
       responsive: true,
+      maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: {
         ...darkChartDefaults.scales,
@@ -54,11 +51,7 @@ function renderRankChart(rankData) {
 function renderPlaycountChart(monthly) {
   const canvas = document.getElementById('playcount-chart');
   if (!canvas) return;
-
-  if (canvas._chartInstance) {
-    canvas._chartInstance.destroy();
-  }
-
+  destroyChart(canvas);
   if (!monthly || !monthly.length) return;
 
   canvas._chartInstance = new Chart(canvas, {
@@ -75,6 +68,33 @@ function renderPlaycountChart(monthly) {
     options: {
       ...darkChartDefaults,
       responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+    },
+  });
+}
+
+function renderAdminRegChart(registrations) {
+  const canvas = document.getElementById('admin-reg-chart');
+  if (!canvas) return;
+  destroyChart(canvas);
+  if (!registrations || !registrations.length) return;
+
+  canvas._chartInstance = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels: registrations.map((r) => r.date.slice(5)),
+      datasets: [{
+        label: 'Регистрации',
+        data: registrations.map((r) => r.count),
+        backgroundColor: '#34d399',
+        borderRadius: 4,
+      }],
+    },
+    options: {
+      ...darkChartDefaults,
+      responsive: true,
+      maintainAspectRatio: false,
       plugins: { legend: { display: false } },
     },
   });
