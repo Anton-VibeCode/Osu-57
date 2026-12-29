@@ -89,3 +89,92 @@ h1 { font-size: 2rem; font-weight: 700; }
 
 .chart-section h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--muted); font-weight: 500; }
 .chart-section canvas { max-height: 300px; }
+/* Переключатель режимов */
+.mode-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.mode-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+}
+.mode-btn.active {
+  background: var(--accent);
+  color: #0f172a;
+  border-color: var(--accent);
+}
+
+/* Большая плашка профиля */
+.profile-big {
+  display: flex;
+  gap: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  align-items: center;
+}
+.profile-big .avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+.profile-info { flex: 1; }
+.profile-name { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+.profile-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 24px;
+}
+.profile-rows .row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0;
+}
+.profile-rows .row span { color: var(--muted); }
+.profile-rows .row b { font-weight: 600; }
+
+/* Недавние игры */
+.recent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+.recent-map { font-weight: 500; }
+.recent-meta { display: flex; gap: 12px; color: var(--muted); font-size: 0.9rem; }
+.rank { font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+.rank-ss, .rank-ssh { background: #fbbf24; color: #0f172a; }
+.rank-s, .rank-sh { background: #f472b6; color: #0f172a; }
+.rank-a { background: #34d399; color: #0f172a; }
+.rank-b { background: #60a5fa; color: #0f172a; }
+.rank-c { background: #a78bfa; color: #0f172a; }
+.rank-d { background: #f87171; color: #0f172a; }
+
+/* Сравнение */
+.compare-input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.compare-input-row input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+}
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 16px; }
+.compare-col { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.compare-col h3 { margin-bottom: 12px; }
+.compare-col .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border); }
+.muted { color: var(--muted); }
+.error { color: #f87171; }

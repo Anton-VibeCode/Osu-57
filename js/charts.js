@@ -1,7 +1,13 @@
 const darkChartDefaults = {
   scales: {
-    x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-    y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+    x: {
+      ticks: { color: '#94a3b8' },
+      grid: { color: '#1e293b' },
+    },
+    y: {
+      ticks: { color: '#94a3b8' },
+      grid: { color: '#1e293b' },
+    },
   },
   plugins: {
     legend: { labels: { color: '#e2e8f0' } },
@@ -9,9 +15,17 @@ const darkChartDefaults = {
 };
 
 function renderRankChart(rankData) {
-  const ctx = document.getElementById('rank-chart');
-  if (!ctx || !rankData.length) return;
-  new Chart(ctx, {
+  const canvas = document.getElementById('rank-chart');
+  if (!canvas) return;
+
+  // Уничтожаем старый график, если он уже был, чтобы не было наложения
+  if (canvas._chartInstance) {
+    canvas._chartInstance.destroy();
+  }
+
+  if (!rankData || !rankData.length) return;
+
+  canvas._chartInstance = new Chart(canvas, {
     type: 'line',
     data: {
       labels: rankData.map((_, i) => i + 1),
@@ -31,16 +45,23 @@ function renderRankChart(rankData) {
       plugins: { legend: { display: false } },
       scales: {
         ...darkChartDefaults.scales,
-        y: { reverse: true, ...darkChartDefaults.scales.y }, // ранг: меньше = лучше
+        y: { reverse: true, ...darkChartDefaults.scales.y },
       },
     },
   });
 }
 
 function renderPlaycountChart(monthly) {
-  const ctx = document.getElementById('playcount-chart');
-  if (!ctx || !monthly.length) return;
-  new Chart(ctx, {
+  const canvas = document.getElementById('playcount-chart');
+  if (!canvas) return;
+
+  if (canvas._chartInstance) {
+    canvas._chartInstance.destroy();
+  }
+
+  if (!monthly || !monthly.length) return;
+
+  canvas._chartInstance = new Chart(canvas, {
     type: 'bar',
     data: {
       labels: monthly.map((m) => m.start_date.slice(0, 7)),
@@ -51,6 +72,10 @@ function renderPlaycountChart(monthly) {
         borderRadius: 4,
       }],
     },
-    options: { ...darkChartDefaults, responsive: true, plugins: { legend: { display: false } } },
+    options: {
+      ...darkChartDefaults,
+      responsive: true,
+      plugins: { legend: { display: false } },
+    },
   });
 }

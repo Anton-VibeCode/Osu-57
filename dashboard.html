@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Дашборд — osu! stats</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
@@ -14,7 +15,14 @@
   </header>
 
   <main class="dashboard">
-    <section class="cards" id="stat-cards"></section>
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="osu">osu!</button>
+      <button class="mode-btn" data-mode="taiko">taiko</button>
+      <button class="mode-btn" data-mode="fruits">fruits</button>
+      <button class="mode-btn" data-mode="mania">mania</button>
+    </div>
+
+    <section id="profile-card"></section>
 
     <section class="chart-section">
       <h2>История ранга</h2>
@@ -24,6 +32,20 @@
     <section class="chart-section">
       <h2>Игры по месяцам</h2>
       <canvas id="playcount-chart"></canvas>
+    </section>
+
+    <section class="recent-section">
+      <h2>Недавние игры (последние 20)</h2>
+      <div id="recent-scores"></div>
+    </section>
+
+    <section class="compare-section">
+      <h2>Сравнить с пользователем</h2>
+      <div class="compare-input-row">
+        <input id="compare-input" type="text" placeholder="Ник пользователя" />
+        <button id="compare-btn" class="btn-primary">Сравнить</button>
+      </div>
+      <div id="comparison"></div>
     </section>
   </main>
 
