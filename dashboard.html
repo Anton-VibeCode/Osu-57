@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дашборд — osu! stats</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <span id="username-display">—</span>
+    <button id="logout-btn" class="btn-ghost">Выйти</button>
+  </header>
+
+  <main class="dashboard">
+    <section class="cards" id="stat-cards"></section>
+
+    <section class="chart-section">
+      <h2>История ранга</h2>
+      <canvas id="rank-chart"></canvas>
+    </section>
+
+    <section class="chart-section">
+      <h2>Игры по месяцам</h2>
+      <canvas id="playcount-chart"></canvas>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+</body>
+</html>
